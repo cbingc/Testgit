@@ -1,0 +1,7 @@
+本文件夹新增文件说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+
+【新增的文件】
+1. User.java
+   - 对应文章「SpringBoot+Mybatis+测试实现增删改查 -> 实体类准备」步骤
+   - 属性：id、username、password，与数据库表 t_user 字段一一对应
+   - 包含 getter/setter 和 toString（未使用 Lombok，保持和文章一样的纯手写风格）

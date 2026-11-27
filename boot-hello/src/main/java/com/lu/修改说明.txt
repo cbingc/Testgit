@@ -1,0 +1,14 @@
+本文件夹修改说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+
+【修改的文件】
+1. BootHelloApplication.java（启动类）
+   - 新增注解 @MapperScan("com.lu.dao")：对应文章「集成Mybatis -> 在启动类上添加扫描dao接口的注解」步骤
+   - 类注释补充了启动类规则的说明（位置：主包下、需要 @SpringBootApplication）
+   - 文章中的启动类叫 AppRun，本项目沿用 start.spring.io 生成的 BootHelloApplication（允许的不同之一）
+
+【新增的子包】
+1. controller/ —— 第一个 demo 的 UserController（web 请求入口）
+2. entity/ —— 实体类 User
+3. dao/ —— Mybatis 的 DAO 接口 UserDao
+
+各包内有各自的 修改说明.txt，可分别查看。

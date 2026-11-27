@@ -1,0 +1,7 @@
+本文件夹新增文件说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+
+【新增的文件】
+1. UserController.java
+   - 对应文章「第一个demo -> 5.编写 UserController」步骤
+   - @RestController 标注，方法 getUser() 通过 @GetMapping("/getUser") 暴露
+   - 启动项目后访问 http://localhost:8802/getUser 会以 Json 返回一句话：SpringBoot 真香

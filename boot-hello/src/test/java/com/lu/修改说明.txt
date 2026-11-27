@@ -1,0 +1,9 @@
+本文件夹新增文件说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+
+【新增的文件】
+1. UserDaoTest.java
+   - 对应文章「引入SpringBoot测试依赖」及「6.编写测试类」步骤
+   - @SpringBootTest 启动整个 SpringBoot 环境后注入 UserDao
+   - 5 个测试方法分别对应增删改查：testSelectAll / testSelectById / testInsert / testUpdate / testDelete
+   - 运行前提：先执行 sql/boot_db.sql 建好 boot_db 库和 t_user 表，并设置好数据库密码（见 src/main/resources/application.properties 说明）
+   - 原有文件 BootHelloApplicationTests.java 未改动
