@@ -1,12 +1,14 @@
-本文件夹新增文件说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+本文件夹文件说明（复刻参考见根目录 修改说明.txt）：
+
+【修改的文件】
+1. UserDao.java
+   - 原有 5 个方法不变，新增 selectByUsernameAndPassword（登录验证用）
 
 【新增的文件】
-1. UserDao.java
-   - 对应文章「集成Mybatis -> 4.开发DAO接口以及Mapper」步骤
-   - 接口方法（增删改查）：
-     selectAll      查询所有用户
-     selectById     根据主键查询
-     insert         新增用户
-     update         修改用户
-     delete         根据主键删除
-   - SQL 实现在 src/main/resources/mappers/UserMapper.xml 中（namespace 指向本接口）
+1. BookDao.java（仿照文章控制器功能拆出来的持久层接口）
+   - selectAll    查询所有图书
+   - search       按名称/作者模糊查询（条件可为空）
+   - selectById   根据主键查询（借阅/归还前先查状态）
+   - insert       新增图书（默认状态可借阅）
+   - updateStatus 修改图书状态（借阅/归还）
+   - SQL 实现在 src/main/resources/mappers/BookMapper.xml 中

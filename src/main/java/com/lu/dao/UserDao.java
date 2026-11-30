@@ -23,4 +23,7 @@ public interface UserDao {
 
     /** 根据主键删除 */
     int delete(Integer id);
+
+    /** 根据用户名和密码查询（用于登录验证），查不到返回 null */
+    User selectByUsernameAndPassword(String username, String password);
 }

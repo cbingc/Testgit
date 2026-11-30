@@ -1,10 +1,10 @@
-本文件夹新增文件说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+本文件夹文件说明（复刻参考见根目录 修改说明.txt）：
+
+【原有文件】
+1. boot_db.sql —— 第一个教程的库表脚本（boot_db 库、t_user 表），保留不动
 
 【新增的文件】
-1. boot_db.sql
-   - 对应文章「SpringBoot+Mybatis+测试实现增删改查 -> 准备工作 -> 库表准备」步骤
-   - 内容：创建数据库 boot_db、创建表 t_user（id 自增主键、username、password）、插入 3 条测试数据
-   - 使用方式：用 Navicat / MySQL 命令行等工具执行本脚本即可
-
-说明：文章正文未给出具体建表 SQL 的文字版（是截图），本脚本按教程语境编写，
-与原文可能略有差异，属于允许的不同。
+1. test_db.sql —— 图书管理系统的库表脚本
+   - 创建 test_db 库、t_user 表（id/username/password/role）、bookmp 表（id/name/author/press/status varchar(1)）
+   - 插入测试数据：2 个用户（admin 管理员、zhangsan 普通用户）、4 本图书
+   - 如果本地已经建好 test_db 库，可以不执行；用于快速重建环境

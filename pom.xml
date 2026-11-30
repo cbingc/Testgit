@@ -41,6 +41,11 @@
 			<artifactId>mybatis-spring-boot-starter</artifactId>
 			<version>4.1.0</version>
 		</dependency>
+		<!--Thymeleaf 模板引擎（图书管理系统页面）-->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
 
 		<dependency>
 			<groupId>com.mysql</groupId>

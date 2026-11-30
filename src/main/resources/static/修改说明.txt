@@ -1,0 +1,9 @@
+本文件夹新增文件说明（图书管理系统，对应文章「将项目所需的样式文件导入resources\static目录下」）：
+
+【新增的子目录和文件】
+1. css/bootstrap.min.css —— Bootstrap 3.4.1 样式（本地下载，来自 bootcdn）
+2. js/bootstrap.min.js   —— Bootstrap 3.4.1 脚本（模态框等组件需要）
+3. js/jquery.min.js      —— jQuery 3.6.4（借阅/归还的 ajax 请求需要）
+
+模板页面通过 th:href="@{/css/bootstrap.min.css}"、th:src="@{/js/...}" 引用。
+文章原文还引入了 AdminLTE.css，本项目未采用，属于允许的不同。

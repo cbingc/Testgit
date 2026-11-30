@@ -1,0 +1,4 @@
+本文件夹新增文件说明（图书管理系统前端脚本）：
+
+1. bootstrap.min.js —— Bootstrap 3.4.1 脚本（新增图书的模态框依赖它）
+2. jquery.min.js    —— jQuery 3.6.4（借阅/归还按钮的 ajax 请求依赖它）

@@ -1,8 +1,15 @@
-本文件夹新增文件说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+本文件夹文件说明（复刻参考见根目录 修改说明.txt）：
+
+【修改的文件】
+1. UserMapper.xml
+   - 原有 5 条 SQL 不变，新增 selectByUsernameAndPassword（登录验证，查询包含 role 字段）
 
 【新增的文件】
-1. UserMapper.xml
-   - 对应文章「resources 下创建 mappers 目录（放置 mapper 文件）」及「开发DAO接口以及Mapper」步骤
-   - namespace = com.lu.dao.UserDao
-   - 包含 5 条 SQL：selectAll（查所有）、selectById（按主键查）、insert（新增）、update（修改）、delete（按主键删）
-   - 表名 t_user；别名 User 来自 mybatis.type-aliases-package=com.lu.entity 的配置
+1. BookMapper.xml（图书管理系统）
+   - namespace = com.lu.dao.BookDao
+   - selectAll    查询所有（按 id 排序）
+   - search       动态 SQL：<where> + <if> 实现名称/作者的模糊查询，条件为空不过滤
+   - selectById   根据主键查询
+   - insert       新增图书，状态固定写入 '0'（可借阅）
+   - updateStatus 修改状态（借阅写 1，归还写 0）
+   - 表名 bookmp；别名 Book 来自 mybatis.type-aliases-package=com.lu.entity 的配置

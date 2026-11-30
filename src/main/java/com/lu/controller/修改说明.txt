@@ -1,7 +1,18 @@
-本文件夹新增文件说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+本文件夹文件说明（复刻参考见根目录 修改说明.txt）：
 
 【新增的文件】
-1. UserController.java
-   - 对应文章「第一个demo -> 5.编写 UserController」步骤
-   - @RestController 标注，方法 getUser() 通过 @GetMapping("/getUser") 暴露
-   - 启动项目后访问 http://localhost:8802/getUser 会以 Json 返回一句话：SpringBoot 真香
+1. UserController.java（第一个教程 demo）
+   - GET /getUser 返回「SpringBoot 真香」
+
+2. BookController.java（图书管理系统，仿照文章 BookController）
+   - GET  /book/list       查询所有图书（页面 books.html）
+   - POST /book/search     按名称/作者模糊搜索（文章用内存 stream 过滤，本项目改为 SQL 动态条件）
+   - POST /book/add        新增图书（仅 ADMIN 角色，文章由页面按钮控制，本项目控制器里也做了校验）
+   - POST /book/borrow/{id}  借阅：状态 0 -> 1，控制台输出借阅日志
+   - POST /book/return/{id}  归还：状态 1 -> 0，控制台输出归还日志
+   - 所有方法都先检查 session 中是否有登录用户，没有则跳转登录页
+
+3. LoginController.java（图书管理系统新增，文章没有登录功能）
+   - GET  /login   登录页面
+   - POST /login   验证用户名密码（查 t_user 表），成功后用户信息放入 session
+   - GET  /logout  退出登录，清空 session

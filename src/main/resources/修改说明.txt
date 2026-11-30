@@ -1,15 +1,13 @@
-本文件夹修改说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+本文件夹修改说明（图书管理系统 + 之前的第一个教程，复刻参考见根目录 修改说明.txt）：
 
 【修改的文件】
 1. application.properties
-   - server.port=8802：对应文章第一个 demo 的配置（启动日志显示项目跑在 8802 端口，context-path 为空）
-   - 新增数据源配置：MySQL 的 driver/url/username（库为 boot_db，需先执行 sql/boot_db.sql 建库表）
-   - 数据库密码 spring.datasource.password 用 ${DB_PASSWORD:} 占位，不把密码写进文件；
-     运行前请设置环境变量 DB_PASSWORD，或把该行改成你自己的 MySQL 密码
-   - 新增 Mybatis 配置：
-     mybatis.mapper-locations=classpath:mappers/*.xml
-     mybatis.type-aliases-package=com.lu.entity
-   对应文章「集成Mybatis -> 2.配置application配置文件」步骤
+   - 第一个教程的改动：server.port=8802、数据源、Mybatis 的 mapper-locations 和 type-aliases-package
+   - 图书管理系统改动：数据库名从 boot_db 改为 test_db（t_user 用户表、bookmp 图书表）
+   - 数据库密码仍是 ${DB_PASSWORD:} 占位，运行前设置环境变量 DB_PASSWORD 或改本行
 
 【新增的子目录】
-1. mappers/ —— 存放 Mybatis 的 mapper 文件（内有 UserMapper.xml）
+1. mappers/  —— Mybatis 的 mapper 文件（UserMapper.xml、BookMapper.xml）
+2. templates/ —— Thymeleaf 模板（login.html、books.html，对应文章「四、创建模板文件」）
+3. static/    —— 前端样式资源（css/bootstrap.min.css、js/bootstrap.min.js、js/jquery.min.js，
+   对应文章「将项目所需的样式文件导入resources\static目录下」；文章还用了 AdminLTE.css，未采用）

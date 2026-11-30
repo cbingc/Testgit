@@ -1,14 +1,17 @@
-本文件夹修改说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+本文件夹修改说明（图书管理系统：仿照 https://blog.csdn.net/2301_77615356/article/details/147168806 ，在原 boot-hello 基础上修改）：
 
 【修改的文件】
 1. pom.xml
-   - 新增依赖：mybatis-spring-boot-starter 4.1.0（对应文章中「集成Mybatis -> 导入依赖」步骤；
-     文章用 Boot2 的写法，本项目是 Spring Boot 4.1.2 + Java 25，故使用 4.x 版本）
-   - 移除依赖：spring-boot-starter-data-jdbc 及 spring-boot-starter-data-jdbc-test
-     （数据访问改用 Mybatis，不再需要 Spring Data JDBC）
-   - 修复：去掉重复声明的 spring-boot-starter-webmvc-test
-   - 说明：文章原用 SpringBoot 2.0.3.RELEASE，本项目保留 start.spring.io 生成的 4.1.2 版本（允许的不同之一），
-     文章中 spring-boot-starter-web 在 Boot4 中对应 spring-boot-starter-webmvc
+   - 新增依赖：spring-boot-starter-thymeleaf（对应文章「一、Spring Boot整合Thymeleaf」步骤，
+     文章用 spring-boot-starter-web，本项目 Boot4 对应为 spring-boot-starter-webmvc，之前已引入）
+   - 此前（第一个教程）已有改动：引入 mybatis-spring-boot-starter 4.1.0、
+     移除 spring-boot-starter-data-jdbc、去掉重复的 webmvc-test 声明
 
 【保持不变】
 mvnw、mvnw.cmd、.mvn、.gitignore、.gitattributes、HELP.md（start.spring.io 原始文件）
+
+【与本文章的主要不同】
+1. 文章数据放在内存 Data 类里，本项目改成 MyBatis 直连数据库 bookmp 表（配合上一个教程学的内容）
+2. 文章登录用户是手动写死到 session 的，本项目用 t_user 表做了真实的登录/退出
+3. 归还逻辑简化为 借阅中(1) -> 可借阅(0) 的循环；文章是 0->1->2 的单向流转
+4. 页面样式引入了本地 bootstrap + jquery（static 目录），文章还额外用了 AdminLTE.css

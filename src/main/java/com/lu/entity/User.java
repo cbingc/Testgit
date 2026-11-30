@@ -8,6 +8,7 @@ public class User {
     private Integer id;
     private String username;
     private String password;
+    private String role; // 用户角色（ADMIN 管理员，可新增图书）
 
     public Integer getId() {
         return id;
@@ -33,12 +34,21 @@ public class User {
         this.password = password;
     }
 
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
     @Override
     public String toString() {
         return "User{" +
                 "id=" + id +
                 ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
+                ", role='" + role + '\'' +
                 '}';
     }
 }

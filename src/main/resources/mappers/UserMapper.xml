@@ -37,4 +37,12 @@
         where id = #{id}
     </delete>
 
+    <!--根据用户名和密码查询（登录验证）-->
+    <select id="selectByUsernameAndPassword" resultType="User">
+        select id, username, password, role
+        from t_user
+        where username = #{username}
+          and password = #{password}
+    </select>
+
 </mapper>

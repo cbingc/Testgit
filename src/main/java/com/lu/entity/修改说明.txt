@@ -1,7 +1,10 @@
-本文件夹新增文件说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+本文件夹文件说明（复刻参考见根目录 修改说明.txt）：
+
+【修改的文件】
+1. User.java
+   - 原有 id、username、password 基础上新增 role 字段（对应 t_user 表第 4 列，登录后判断 ADMIN 角色）
 
 【新增的文件】
-1. User.java
-   - 对应文章「SpringBoot+Mybatis+测试实现增删改查 -> 实体类准备」步骤
-   - 属性：id、username、password，与数据库表 t_user 字段一一对应
-   - 包含 getter/setter 和 toString（未使用 Lombok，保持和文章一样的纯手写风格）
+1. Book.java（仿照文章 Book 实体类）
+   - 属性：id（图书编号）、name（图书名称）、author（图书作者）、press（出版社）、status（状态）
+   - 文章用 Integer status，本项目 bookmp.status 是 varchar(1)，存 '0'/'1'，MyBatis 映射到 Integer 自动转换

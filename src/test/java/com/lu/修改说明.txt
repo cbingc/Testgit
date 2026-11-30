@@ -1,9 +1,14 @@
-本文件夹新增文件说明（复刻 https://blog.csdn.net/KKKL518/article/details/143196715 项目）：
+本文件夹文件说明（复刻参考见根目录 修改说明.txt）：
+
+【原有文件】
+1. BootHelloApplicationTests.java —— start.spring.io 生成的，未改动
+2. UserDaoTest.java —— 第一个教程的 UserDao 增删改查测试，未改动
 
 【新增的文件】
-1. UserDaoTest.java
-   - 对应文章「引入SpringBoot测试依赖」及「6.编写测试类」步骤
-   - @SpringBootTest 启动整个 SpringBoot 环境后注入 UserDao
-   - 5 个测试方法分别对应增删改查：testSelectAll / testSelectById / testInsert / testUpdate / testDelete
-   - 运行前提：先执行 sql/boot_db.sql 建好 boot_db 库和 t_user 表，并设置好数据库密码（见 src/main/resources/application.properties 说明）
-   - 原有文件 BootHelloApplicationTests.java 未改动
+1. BookDaoTest.java —— 图书管理系统的 BookDao 测试
+   - testSelectAll        查询所有图书
+   - testSearch           按名称/作者模糊查询
+   - testInsert           新增图书
+   - testBorrowAndReturn  借阅（状态改1）+ 归还（状态改回0）
+   - 运行方式同 UserDaoTest：IDEA 里点方法旁绿色 ▶，或
+     .\mvnw.cmd test -Dtest=BookDaoTest#testSelectAll
